@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bharat CSC Tools
+
+A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS) utility suite built for Indian CSC VLEs (Common Service Centres) and Cyber Cafes. All image, ID card, and PDF processing runs locally inside the browser using HTML5 Canvas, Web APIs, and `pdf-lib` — zero files are ever uploaded to a server.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` and configure `NEXT_PUBLIC_SITE_URL` (and optionally `NEXT_PUBLIC_ADSENSE_PUB_ID`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **`src/config/tools.ts`** — Single source of truth for all tool metadata (`slug`, `title`, `hindiTag`, `description`, `category`, `keywords`, `popular`, `iconName`, `faqs`). Drives the homepage directory, search, category filters, `sitemap.ts`, breadcrumbs, FAQ JSON-LD, and Next.js SEO metadata.
+- **`src/lib/imageUtils.ts`** — Client-side image resizing, binary-search JPEG KB compression, JFIF APP0 DPI header patching (200/300/600 DPI), Name & Date strip rendering, and document enhancement filters.
+- **`src/lib/pdfUtils.ts`** — Client-side `pdf-lib` engine for CR80 (85.6×54.0 mm) ID cards, 35×45 mm passport photo sheets, and multi-image A4 PDFs.
+- **`src/components/ToolShell.tsx`** — Shared wrapper rendering breadcrumbs, H1 + Hindi subtitle, privacy badge, top/bottom `<AdSlot />`, and FAQ accordion with `FAQPage` JSON-LD.
 
-## Learn More
+## How to Add a New Tool
 
-To learn more about Next.js, take a look at the following resources:
+Adding a new tool only requires 2 steps:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Register the tool in `src/config/tools.ts`:**
+   Add a new entry to the `TOOLS` array with a unique `slug`, `title`, `hindiTag`, `description`, `category`, `keywords`, `popular`, `iconName` (update `ToolIconName` & `src/components/ToolIcon.tsx` if adding a new icon), and `faqs`.
+2. **Create the tool route under `src/app/tools/<slug>/`:**
+   - `page.tsx`: Export `metadata = getToolMetadata("<slug>")` and render your client component inside `<ToolShell slug="<slug>">`.
+   - `<ToolName>Client.tsx`: Implement the `"use client"` workspace using `FileDropzone` and `src/lib/` utilities.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The homepage directory, search bar, category filters, and `sitemap.xml` will automatically include the new tool.
