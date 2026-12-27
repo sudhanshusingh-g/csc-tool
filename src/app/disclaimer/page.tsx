@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Disclaimer | QuickDoc Tools",
+  title: "Disclaimer | CSC Smart Tools",
   description:
-    "Official disclaimer: QuickDoc Tools is an independent utility website and is not affiliated with CSC e-Governance, UIDAI, NSDL, or UTIITSL.",
+    "Official disclaimer: CSC Smart Tools is an independent utility website and is not affiliated with CSC e-Governance, UIDAI, NSDL, or UTIITSL.",
 };
 
 export default function DisclaimerPage() {
@@ -14,7 +14,7 @@ export default function DisclaimerPage() {
           Disclaimer
         </h1>
         <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
-          <strong>Independent Utility:</strong> QuickDoc Tools is an
+          <strong>Independent Utility:</strong> CSC Smart Tools is an
           independent web utility created to assist users with document
           formatting, resizing, and printing tasks.
         </p>

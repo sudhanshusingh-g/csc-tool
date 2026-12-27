@@ -8,7 +8,7 @@ export default function SiteFooter() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-bold text-slate-900">
-              QuickDoc Tools — 100% Client-Side Utilities
+              CSC Smart Tools — 100% Client-Side Utilities
             </p>
             <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
@@ -37,7 +37,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500">
-          © 2026 QuickDoc Tools. Independent online utility for document
+          © 2026 CSC Smart Tools. Independent online utility for document
           formatting &amp; printing. Not affiliated with CSC e-Governance,
           UIDAI, NSDL, or UTIITSL.
         </div>

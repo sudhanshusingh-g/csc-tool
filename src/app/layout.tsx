@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import SiteHeader from "@/components/SiteHeader";
+import DashboardShell from "@/components/DashboardShell";
 import SiteFooter from "@/components/SiteFooter";
 import { getSiteUrl } from "@/config/tools";
 import "./globals.css";
@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "QuickDoc Tools — Instant Photo Resizer, ID Card Print & PDF Utilities",
+    default: "CSC Smart Tools — Instant Photo Resizer, ID Card Print & PDF Utilities",
     template: "%s",
   },
   description:
@@ -33,7 +33,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-slate-50 font-sans text-slate-900">
+      <body className="min-h-full bg-slate-50 font-sans text-slate-900">
         {adsensePubId && (
           <Script
             id="google-adsense"
@@ -43,9 +43,7 @@ export default function RootLayout({
             crossOrigin="anonymous"
           />
         )}
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <DashboardShell footer={<SiteFooter />}>{children}</DashboardShell>
       </body>
     </html>
   );

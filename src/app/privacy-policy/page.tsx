@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | QuickDoc Tools",
+  title: "Privacy Policy | CSC Smart Tools",
   description:
-    "Zero-upload privacy policy: QuickDoc Tools processes all images, ID cards, and PDFs 100% locally inside your browser.",
+    "Zero-upload privacy policy: CSC Smart Tools processes all images, ID cards, and PDFs 100% locally inside your browser.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
         <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
           <strong>Zero Server Uploads:</strong> All image resizing, DPI
           patching, document enhancement, ID card layout, and PDF generation on
-          QuickDoc Tools happen <strong>100% locally in your browser</strong>.
+          CSC Smart Tools happen <strong>100% locally in your browser</strong>.
           We do not upload, transmit, store, or inspect any photos, signatures,
           Aadhaar/PAN scans, or PDF files on any backend server.
         </p>

@@ -233,7 +233,7 @@ export function getToolMetadata(slug: string): Metadata {
   const tool = getToolBySlug(slug);
   if (!tool) {
     return {
-      title: "Tool Not Found | QuickDoc Tools",
+      title: "Tool Not Found | CSC Smart Tools",
     };
   }
 
@@ -241,7 +241,7 @@ export function getToolMetadata(slug: string): Metadata {
   const url = `${siteUrl}/tools/${tool.slug}`;
 
   return {
-    title: `${tool.title} | QuickDoc Tools`,
+    title: `${tool.title} | CSC Smart Tools`,
     description: tool.description,
     keywords: tool.keywords,
     alternates: {
@@ -252,7 +252,7 @@ export function getToolMetadata(slug: string): Metadata {
       description: tool.description,
       url,
       type: "website",
-      siteName: "QuickDoc Tools",
+      siteName: "CSC Smart Tools",
     },
   };
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | QuickDoc Tools",
+  title: "Contact Us | CSC Smart Tools",
   description:
-    "Get in touch with QuickDoc Tools for feedback, new tool requests, or bug reports.",
+    "Get in touch with CSC Smart Tools for feedback, new tool requests, or bug reports.",
 };
 
 export default function ContactPage() {
