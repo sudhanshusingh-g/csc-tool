@@ -31,7 +31,7 @@ jobs:
         run: npm run lint
 
       - name: Run TypeScript typecheck
-        run: npx tsc --noEmit
+        run: npx next typegen && npx tsc --noEmit
 
       - name: Run Next.js production build
         env:
